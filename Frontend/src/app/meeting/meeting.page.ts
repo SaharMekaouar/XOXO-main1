@@ -14,6 +14,7 @@ import { PopoverMenuComponent } from '../components/popover-menu.component/popov
 import { Capacitor } from '@capacitor/core';
 import { getApiUrl } from '../core/api.config';
 import { copyTextToClipboard, downloadTextFile } from '../utils/mobile-file-actions';
+import { multipartHeaders } from '../core/multipart';
 
 interface DialogueTurn {
   id: string;
@@ -313,7 +314,7 @@ export class MeetingPage implements OnDestroy {
     formData.append('file', audio, audio.name);
     formData.append('language', this.adminLang);
 
-    this.http.post<{ text: string }>(`${this.apiBaseUrl}/ai/transcribe`, formData, { headers }).subscribe({
+    this.http.post<{ text: string }>(`${this.apiBaseUrl}/ai/transcribe`, formData, { headers: multipartHeaders(headers) }).subscribe({
       next: ({ text }) => this.translateAndSendRemoteTurn(text, this.adminName, this.adminLang, headers),
       error: (error) => this.handleError(error),
     });

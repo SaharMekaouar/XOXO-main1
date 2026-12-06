@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { io, Socket } from 'socket.io-client';
 import { Capacitor } from '@capacitor/core';
 import { getApiUrl } from '../core/api.config';
+import { multipartHeaders } from '../core/multipart';
 
 interface DialogueTurn {
   id: string;
@@ -209,7 +210,7 @@ export class MeetingGuestPage implements OnInit, OnDestroy {
     const formData = new FormData();
     formData.append('file', audio, audio.name);
     formData.append('language', this.meetingInfo!.participant.lang);
-    this.http.post<{ text: string }>(`${this.apiBaseUrl}/meeting/guest/transcribe`, formData, { headers }).subscribe({
+    this.http.post<{ text: string }>(`${this.apiBaseUrl}/meeting/guest/transcribe`, formData, { headers: multipartHeaders(headers) }).subscribe({
       next: ({ text }) => this.submitTurn(text),
       error: (error) => {
         console.error(error);

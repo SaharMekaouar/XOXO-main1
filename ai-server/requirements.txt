@@ -1,9 +1,12 @@
 # FastAPI & serveurs
 fastapi
 uvicorn
+# requis par FastAPI pour recevoir des fichiers (UploadFile / Form)
+python-multipart
 
 # Whisper pour la transcription audio
-openai-whisper
+# >= 20240930 : nécessaire pour le modèle « turbo »
+openai-whisper>=20240930
 
 # PyTorch cpu
 torch==2.2.2+cpu
@@ -19,6 +22,8 @@ pydantic
 numpy==1.26.4
 # Manipulation audio
 pydub
+# fournit un binaire ffmpeg utilisé par file.py (pydub)
+imageio-ffmpeg
 
 #detecter la langue source 
 langdetect
