@@ -72,17 +72,22 @@ device = (
     else "cpu"
 )
 # PyTorch otherwise defaults to only two CPU workers in this environment.
-# Use the available cores for noticeably faster local transcription while
-# keeping the higher-quality multilingual Small checkpoint.
+# Use the available cores for noticeably faster local transcription.
 CPU_THREADS = min(os.cpu_count() or 1, int(os.getenv("WHISPER_THREADS", "4")))
 if device == "cpu":
     torch.set_num_threads(CPU_THREADS)
-# `small` is installed locally and is substantially more accurate than `base`
-# for Arabic, French and code-switched speech.  It can still be overridden.
-WHISPER_MODEL = os.getenv("WHISPER_MODEL", "small")
+# `turbo` (large-v3-turbo, ~809M paramètres) est nettement plus précis que
+# `small` en français, en arabe et en derja tunisienne (mots rares, petits mots,
+# mélange arabe/français). Il est plus lent sur CPU. Pour revenir au modèle
+# léger : $env:WHISPER_MODEL="small" avant `python main.py`.
+WHISPER_MODEL = os.getenv("WHISPER_MODEL", "turbo")
 
 TRANSCRIPTION_PROMPTS = {
-    "ar": "اكتب الكلام المسموع باللغة العربية فقط، مع علامات الترقيم الصحيحة. قد يكون المتحدث باللهجة التونسية.",
+    # Whisper ne lit pas initial_prompt comme une consigne : il le prend pour
+    # le texte qui précède et imite son style. Une consigne en arabe standard
+    # le poussait à réécrire le tunisien en arabe standard. On lui donne donc un
+    # exemple de derja tunisienne avec des mots français écrits en lettres latines.
+    "ar": "عسلامة، أنا نقرا في cycle ingénieur en informatique. إن شاء الله نكمل نتخرج ونلقى stage باهي. شنوة أحوالك؟ اليوم عندي برشا خدمة.",
     "fr": "Transcris fidèlement en français avec une orthographe et une ponctuation correctes.",
     "en": "Transcribe the spoken English faithfully with correct punctuation.",
     "it": "Trascrivi fedelmente l'italiano parlato con punteggiatura corretta.",

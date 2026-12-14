@@ -9,6 +9,7 @@ import { Footer } from '../footer/footer';
 import { AuthService } from '../auth/services/auth.service';
 import { getApiUrl } from '../core/api.config';
 import { Capacitor } from '@capacitor/core';
+import { multipartHeaders } from '../core/multipart';
 
 type SpeechRecognitionConstructor = new () => any;
 
@@ -234,7 +235,7 @@ export class AcceuilUserPage implements OnInit, OnDestroy {
       if (this.isLiveRecordingSource && this.selectedLanguage !== 'auto') {
         formData.append('language', this.selectedLanguage);
       }
-      this.http.post<{ text: string }>(getApiUrl() + '/ai/transcribe', formData, { headers }).subscribe({
+      this.http.post<{ text: string }>(getApiUrl() + '/ai/transcribe', formData, { headers: multipartHeaders(headers) }).subscribe({
         next: ({ text }) => this.openResult(text),
         error: (error) => this.handleConversionError(error),
       });
